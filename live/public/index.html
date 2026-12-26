@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeltMade | Gift box</title>
+<style>body{background:#fff8ee;color:#422418;margin:0;font:17px/1.5 system-ui}main{max-width:840px;margin:auto;padding:24px}header{padding:34px;color:#fff8ee;border-radius:18px;background:linear-gradient(90deg,#2b120bee,#2b120b55),url('https://res.cloudinary.com/unqlfkku/image/upload/v1796821232/table-full-chocolates-other-sweets.jpg') center/cover #492519}h1{font:clamp(48px,10vw,88px) Georgia;margin:8px 0}h2{font:32px Georgia}article,footer{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid #d9cabe;gap:8px}button{cursor:pointer;border:none;color:#fff8ee;background:#542c1b;border-radius:30px;padding:10px 15px;font:inherit}button:disabled{opacity:.4}output{padding:0 12px}small{display:block}div{white-space:nowrap}</style>
+<main><header>HANDMADE CHOCOLATES<h1>MeltMade</h1>Build a gift box with up to six chocolates.</header>
+<h2>Choose your chocolates</h2><p>Test payments only · Orders are saved. No charges or deliveries.</p><section></section><footer><strong aria-live="polite"></strong><button id="checkout">Pay with test funds</button></footer><p role="status"></p><form><input aria-label="Order number" required placeholder="Order number" style="padding:12px;width:55%"><button>Find order</button></form></main>
+<script>
+const menu=[['Sea salt caramel',85],['Dark truffle',95],['Hazelnut praline',110],['Milk chocolate',75]];
+const counts=menu.map(()=>0);
+const section=document.querySelector('section');
+const checkout=document.querySelector('#checkout');
+const message=document.querySelector('[role=status]');
+function render(){
+ const total=counts.reduce((sum,n,i)=>sum+n*menu[i][1],0);
+ const size=counts.reduce((sum,n)=>sum+n,0);
+ document.querySelector('strong').textContent=size+' / 6 · ₹'+total;
+ checkout.disabled=!size;
+ section.replaceChildren();
+ menu.forEach(([name,price],i)=>{
+  const row=document.createElement('article');
+  const label=document.createElement('span');
+  label.textContent=name;
+  const cost=document.createElement('small');
+  cost.textContent='₹'+price;
+  label.append(cost);
+  const controls=document.createElement('div');
+  for(const step of [-1,1]){
+   const button=document.createElement('button');
+   button.textContent=step===1?'+':'−';
+   button.setAttribute('aria-label',(step===1?'Add ':'Remove ')+name);
+   button.disabled=step===1?size>=6:!counts[i];
+   button.onclick=()=>{counts[i]+=step;message.textContent='';render()};
+   controls.append(button);
+   if(step===-1){
+    const amount=document.createElement('output');
+    amount.textContent=counts[i];
+    controls.append(amount);
+   }
+  }
+  row.append(label,controls);
+  section.append(row);
+ });
+ checkout.onclick=()=>saveOrder();
+}
+function receipt(order){
+ const items=order.counts.map((n,i)=>n?n+' × '+menu[i][0]:'').filter(Boolean);
+ message.style.overflowWrap='anywhere';
+ message.textContent=order.payment+' · ₹'+order.total+' · '+items.join(', ')+' · Order '+order.id;
+ document.querySelector('input').value=order.id;
+}
+async function saveOrder(){
+ checkout.disabled=true;
+ section.querySelectorAll('button').forEach(button=>button.disabled=true);
+ message.textContent='Saving order…';
+ try{
+  const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({counts})});
+  if(!response.ok)throw Error();
+  receipt(await response.json());
+  counts.fill(0);
+ }catch{message.textContent='Could not confirm order. Please check your connection.'}
+ render();
+}
+document.querySelector('form').onsubmit=async event=>{
+ event.preventDefault();
+ try{
+  const response=await fetch('/api/orders?id='+encodeURIComponent(document.querySelector('input').value.trim()));
+  if(!response.ok)throw Error();
+  receipt(await response.json());
+ }catch{message.textContent='Order unavailable. Check the number and try again.'}
+};
+render();
+</script></html>

@@ -1,8 +1,10 @@
+[Live MeltMade](https://meltmade-1215harsha.vercel.app) — The live/ directory contains the deployed gift box builder with simulated payments and private Vercel Blob order storage. Save your order number to retrieve the receipt. No money changes hands or deliveries occur. The full React storefront below requires separate Firebase, Cloudinary and Razorpay configuration.
+
 # MeltMade 🍫
 
 A full-stack e-commerce web app for a handmade chocolate brand. Customers can browse chocolates, build a custom gift box, pay online or on delivery, and see an estimated delivery time based on their location.
 
-**Live demo:** https://meltmade-shop.vercel.app
+
 > Payments run in Razorpay **test mode**. Use Razorpay's test cards, never a real card.
 Card Number: 4895 1911 1111 1115
 Expiry: 12/30 Code: 123
