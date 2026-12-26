@@ -55,21 +55,7 @@ const Navbar = () => {
   function invalidUser() {
     return (
       <>
-        <Link
-          to="/login"
-          className="hover:text-[#C9A25B] transition duration-300"
-          onClick={closeMenu}
-        >
-          Login
-        </Link>
-
-        <Link
-          to="/register"
-          className="hover:text-[#C9A25B] transition duration-300"
-          onClick={closeMenu}
-        >
-          Register
-        </Link>
+        <Link to="/orders" onClick={closeMenu}>My orders</Link>
 
         <Link
           to="/cart"
@@ -194,8 +180,7 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    <Link to="/login" onClick={closeMenu}>Login</Link>
-                    <Link to="/register" onClick={closeMenu}>Register</Link>
+                    <Link to="/orders" onClick={closeMenu}>My orders</Link>
                   </>
                 )}
 
@@ -213,3 +198,4 @@ const Navbar = () => {
 }
 
 export default Navbar
+

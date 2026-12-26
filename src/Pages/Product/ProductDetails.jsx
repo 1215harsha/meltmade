@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getProductById } from '../Add_Products/Product'
+import { getProductById } from '../Add_Products/StoreCatalog'
 import { useCart } from '../../Context/CartContext'
 import QtyControl from '../../Components/QtyControl'
 

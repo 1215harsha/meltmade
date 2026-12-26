@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
-import { getProducts } from '../Add_Products/Product'
+import { getProducts } from '../Add_Products/StoreCatalog'
 import { useCart } from '../../Context/CartContext'
 import { WRAP_OPTIONS } from '../../utils/delivery'
 

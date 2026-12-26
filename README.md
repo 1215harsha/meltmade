@@ -1,4 +1,4 @@
-[Live MeltMade](https://meltmade-1215harsha.vercel.app) — The live/ directory contains the deployed gift box builder with simulated payments and private Vercel Blob order storage. Save your order number to retrieve the receipt. No money changes hands or deliveries occur. The full React storefront below requires separate Firebase, Cloudinary and Razorpay configuration.
+[Live MeltMade](https://meltmade-1215harsha.vercel.app) — The React storefront uses a snapshot of 13 products, guest checkout and simulated payments. Orders are saved in private Vercel Blob storage. For deployment, build with npm run build, serve dist as public, and include live/api, live/package.json and vercel.json. The original Firebase and Razorpay integration notes follow for reference.
 
 # MeltMade 🍫
 
@@ -141,3 +141,4 @@ With Razorpay test keys, use card `4895 1911 1111 1115`, any future expiry and C
 - Order status notifications by email
 - Policy pages, then Razorpay live mode
 - Product search and filters
+

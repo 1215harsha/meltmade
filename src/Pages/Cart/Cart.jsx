@@ -3,7 +3,7 @@ import { useCart } from '../../Context/CartContext'
 import QtyControl from '../../Components/QtyControl'
 import { DELIVERY_FEE, FREE_SHIPPING_ABOVE } from '../../utils/delivery'
 import { useEffect } from 'react'
-import { getProducts } from '../Add_Products/Product'
+import { getProducts } from '../Add_Products/StoreCatalog'
 import { MdOutlineDelete } from "react-icons/md";
 
 const Cart = () => {
