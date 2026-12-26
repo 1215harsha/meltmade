@@ -1,14 +1,4 @@
 import { Link } from 'react-router-dom'
-import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp } from 'react-icons/fa'
-import { PiMapPinLight, PiPhoneLight, PiEnvelopeSimpleLight } from 'react-icons/pi'
-
-const SOCIALS = [
-  { name: 'Instagram', href: 'https://www.google.com', Icon: FaInstagram },
-  { name: 'Facebook', href: 'https://www.google.com', Icon: FaFacebookF },
-  { name: 'YouTube', href: 'https://www.google.com', Icon: FaYoutube },
-  { name: 'WhatsApp', href: 'https://www.google.com', Icon: FaWhatsapp },
-]
-
 const RESOURCES = [
   { label: 'Shop', to: '/' },
   { label: 'Gifts', to: '/gifts' },
@@ -25,22 +15,9 @@ const Footer = () => {
         <div>
           <h3 className="mb-3 text-2xl font-extrabold tracking-wider">MeltMade</h3>
           <p className="mb-5 max-w-xs text-sm leading-relaxed text-[#F6EFE6]/70">
-            Follow MeltMade on your favourite social media sites to stay updated about the latest offers and products.
+            Explore handmade truffles, chocolate bars and custom gifts. Checkout uses test funds only.
           </p>
-          <div className="flex gap-3">
-            {SOCIALS.map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6EFE6]/30 text-lg transition hover:border-[#C9A25B] hover:bg-[#C9A25B] hover:text-[#2B1810]"
-              >
-                <Icon />
-              </a>
-            ))}
-          </div>
+          <a className="underline" href="https://github.com/1215harsha/meltmade">View source on GitHub ↗</a>
         </div>
 
         <div>
@@ -57,21 +34,9 @@ const Footer = () => {
         </div>
 
         <div>
-          <h3 className="mb-4 text-lg font-semibold text-[#C9A25B]">Contact</h3>
-          <ul className="space-y-3 text-sm text-[#F6EFE6]/80">
-            <li className="flex gap-3">
-              <PiMapPinLight className="mt-0.5 shrink-0 text-xl text-[#C9A25B]" />
-              <span>MeltMade Kitchen, 12 Demo Street, Bengaluru, Karnataka 560001, India</span>
-            </li>
-            <li className="flex gap-3">
-              <PiPhoneLight className="mt-0.5 shrink-0 text-xl text-[#C9A25B]" />
-              <a href="tel:+910000000000" className="hover:text-[#C9A25B]">+91 00000 00000</a>
-            </li>
-            <li className="flex gap-3">
-              <PiEnvelopeSimpleLight className="mt-0.5 shrink-0 text-xl text-[#C9A25B]" />
-              <a href="mailto:hello@meltmade.example" className="hover:text-[#C9A25B]">hello@meltmade.example</a>
-            </li>
-          </ul>
+          <h3 className="mb-4 text-lg font-semibold text-[#C9A25B]">Test orders</h3>
+          <p className="text-sm leading-relaxed">Stock refreshes every 15 seconds. Test orders reserve items for 30 minutes.
+          Sign in before checkout to save receipts to your account.</p>
         </div>
       </div>
 

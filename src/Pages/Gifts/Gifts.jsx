@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
-import { getProducts } from '../Add_Products/StoreCatalog'
+import { useCatalog } from '../Add_Products/StoreCatalog'
 import { useCart } from '../../Context/CartContext'
 import { WRAP_OPTIONS } from '../../utils/delivery'
 
@@ -10,15 +10,13 @@ const inputClass =
   'w-full rounded-md border border-[#D8BFA0] bg-white px-3 py-2.5 text-[#2B1810] focus:outline-none focus:ring-2 focus:ring-[#C9A25B]'
 
 const Gifts = () => {
-  const [products, setProducts] = useState([])
+  const products = useCatalog()
   const [selected, setSelected] = useState({}) // { productId: qty }
   const [form, setForm] = useState({ occasion: 'Birthday', description: '', wrap: 'classic', cardMessage: '' })
   const { addGift, inCartQty } = useCart()
   const navigate = useNavigate()
 
-  useEffect(() => {
-    getProducts().then(setProducts).catch(console.error)
-  }, [])
+
 
   const setField = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -161,3 +159,4 @@ const Gifts = () => {
 }
 
 export default Gifts
+

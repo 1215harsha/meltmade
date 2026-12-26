@@ -1,3 +1,4 @@
+import Account from '../Auth/Account'
 import { GuestCheckout, GuestOrders } from '../GuestStore'
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "../Layout";
@@ -13,6 +14,8 @@ export let routes = createBrowserRouter([
         path: "/",
         element: <Layout />,
         children: [
+            {path:'/login',element:<Account/>},
+            {path:'/register',element:<Account register/>},
             {
                 path: "/",
                 element: <Home />
@@ -43,3 +46,4 @@ export let routes = createBrowserRouter([
             },
         ]
     } ])
+

@@ -1,19 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getProductById } from '../Add_Products/StoreCatalog'
+import { useCatalog } from '../Add_Products/StoreCatalog'
 import { useCart } from '../../Context/CartContext'
 import QtyControl from '../../Components/QtyControl'
 
 const ProductDetails = () => {
   const { id } = useParams()
-  const [product, setProduct] = useState(undefined) // undefined = loading, null = not found
+  const product = useCatalog().find(p=>p.id===id) || null
   const { addProduct, increase, decrease, qtyOf, availableOf } = useCart()
 
-  useEffect(() => {
-    getProductById(id).then(setProduct).catch(() => setProduct(null))
-  }, [id])
-
-  if (product === undefined) return <p className="p-10 text-center text-[#2B1810]">Loading…</p>
   if (product === null) {
     return (
       <div className="p-10 text-center text-[#2B1810]">
@@ -67,3 +62,4 @@ const ProductDetails = () => {
 }
 
 export default ProductDetails
+

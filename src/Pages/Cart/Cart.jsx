@@ -3,14 +3,16 @@ import { useCart } from '../../Context/CartContext'
 import QtyControl from '../../Components/QtyControl'
 import { DELIVERY_FEE, FREE_SHIPPING_ABOVE } from '../../utils/delivery'
 import { useEffect } from 'react'
-import { getProducts } from '../Add_Products/StoreCatalog'
+import { useCatalog } from '../Add_Products/StoreCatalog'
 import { MdOutlineDelete } from "react-icons/md";
 
 const Cart = () => {
   const { items, increase, decrease, remove, subtotal, syncStock, inCartQty } = useCart()
   const navigate = useNavigate()
+  const products=useCatalog()
+  useEffect(()=>{syncStock(products)},[products])
   const fee = subtotal >= FREE_SHIPPING_ABOVE ? 0 : DELIVERY_FEE
-  useEffect(() => { getProducts().then(syncStock).catch(console.error) }, [])
+
 
   if (items.length === 0) {
     return (

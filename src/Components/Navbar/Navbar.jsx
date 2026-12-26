@@ -55,7 +55,7 @@ const Navbar = () => {
   function invalidUser() {
     return (
       <>
-        <Link to="/orders" onClick={closeMenu}>My orders</Link>
+        <Link to="/login" onClick={closeMenu}>Login</Link> <Link to="/register" onClick={closeMenu}>Register</Link> <Link to="/orders" onClick={closeMenu}>My orders</Link>
 
         <Link
           to="/cart"
@@ -112,7 +112,7 @@ const Navbar = () => {
           </Link>
 
           <div className="hidden md:flex items-center gap-4 lg:gap-7 text-[#2B1810] font-medium">
-            {user?.emailVerified ? validUser() : invalidUser()}
+            {user ? validUser() : invalidUser()}
           </div>
 
           <div className="flex md:hidden items-center gap-4 text-[#2B1810]">
@@ -158,7 +158,7 @@ const Navbar = () => {
 
               <div className="border-t border-[#2B1810]/20 pt-4 flex flex-col gap-4">
 
-                {user?.emailVerified ? (
+                {user ? (
                   <>
                     <Link to="/" onClick={closeMenu}>
                       {user.displayName}
@@ -180,7 +180,7 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    <Link to="/orders" onClick={closeMenu}>My orders</Link>
+                    <Link to="/login" onClick={closeMenu}>Login</Link> <Link to="/register" onClick={closeMenu}>Register</Link> <Link to="/orders" onClick={closeMenu}>My orders</Link>
                   </>
                 )}
 
@@ -198,4 +198,5 @@ const Navbar = () => {
 }
 
 export default Navbar
+
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import { PiCaretLeftBold, PiCaretRightBold } from 'react-icons/pi'
-import { getProducts } from './Pages/Add_Products/StoreCatalog'
+import { useCatalog } from './Pages/Add_Products/StoreCatalog'
 import HomeBanner from './Components/HomeBanner/HomeBanner'
 import { useCart } from './Context/CartContext'
 import QtyControl from './Components/QtyControl'
@@ -131,12 +131,12 @@ const ProductSection = ({ title, products }) => {
 }
 
 const Home = () => {
-  const [data, setData] = useState([])
-
-  useEffect(() => {
-    getProducts().then(setData).catch(console.error)
-  }, [])
-
+  const catalog = useCatalog()
+  const [query,setQuery]=useState('')
+  const [sort,setSort]=useState('')
+  const data=catalog.filter(item=>
+    [item.product_name,item.product_description,item.product_category].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  if(sort) data.sort((a,b)=>sort==='asc'?a.product_price-b.product_price:b.product_price-a.product_price)
   const catOf = (p) => String(p.product_category || '').trim().toLowerCase()
 
   const sections = SECTIONS.map((s) => ({
@@ -151,7 +151,15 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-[#F6EFE6] px-6 py-10">
       <HomeBanner />
-      <h1 className="mb-8 text-3xl font-bold text-[#2B1810] pt-6">Our Products</h1>
+      <div id="products" className="flex flex-wrap items-center gap-4 py-8 text-[#2B1810]">
+        <h2 className="text-3xl font-bold mr-auto">Our Products</h2>
+        <input type="search" aria-label="Search chocolates" placeholder="Search chocolates" value={query}
+          onChange={event=>setQuery(event.target.value)} className="min-w-0 rounded-lg bg-white px-4 py-3 border border-[#D8BFA0]"/>
+        <select aria-label="Sort by price" value={sort} onChange={event=>setSort(event.target.value)}
+          className="rounded-lg bg-white px-4 py-3 border border-[#D8BFA0]">
+          <option value="">Featured</option><option value="asc">Price · Low to high</option><option value="desc">Price · High to low</option>
+        </select>
+      </div>
 
       {sections
         .filter((s) => s.products.length > 0)
@@ -159,7 +167,7 @@ const Home = () => {
           <ProductSection key={s.title} title={s.title} products={s.products} />
         ))}
 
-      {data.length === 0 && <p className="mt-10 text-center text-gray-500">No products available.</p>}
+      {data.length === 0 && <p className="mt-10 text-center text-gray-500">No matches. Try “almond” or “truffle”.</p>}
     </div>
   )
 }
